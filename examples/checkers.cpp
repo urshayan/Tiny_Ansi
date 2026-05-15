@@ -7,7 +7,7 @@ int main() {
     tansi_init(); // initialize ANSI colors
     
     // Create a canvas
-    tansi_canvas* c = tansi_canvas_create(20, 10); // 20x10 canvas
+    tansi_canvas* c = tansi_canvas_create(100, 100); // 20x10 canvas
 
     // Fill canvas with a pattern
     for (int y = 0; y < c->height; y++) {
