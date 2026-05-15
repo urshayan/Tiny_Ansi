@@ -150,7 +150,7 @@ void tansi_canvas_destroy(tansi_canvas* c);
 void tansi_canvas_clear(tansi_canvas* c , tansi_color color);
 void tansi_canvas_present(const tansi_canvas* c);  // actual renderer!
 void tansi_get_terminal_size(int* out_w, int* out_h);
-void tansi_draw_line(tansi_canvas* c, int x0 , int y0, int y1, int y2, tansi_color color);
+void tansi_draw_line(tansi_canvas* c, int x0 , int y0, int x1, int y1, tansi_color color);
 void tansi_draw_circle_points(tansi_canvas* c, int xc, int yc, int x, int y, tansi_color color);
 void tansi_draw_circle(tansi_canvas * c, int xc , int yc , int r , tansi_color color);
 
@@ -186,11 +186,13 @@ tansi_canvas* tansi_canvas_create(int width, int height);
 #include <stdio.h>
 #include <stdarg.h>
 #include <time.h>
-#include <cstdlib>
-#include <cstring>
+#include <stdlib.h>
+#include <string.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
 #include <math.h>
+#include <stdbool.h>
+
 
 
 
@@ -251,10 +253,10 @@ void tansi_log(tansi_level level , const char* fmt , ...)
         tansi_printf(TANSI_GREEN , "[%s] [%s] " , timebuf, "INFO");
         break;
       case 1:
-         tansi_printf(TANSI_RED , "[%s] [%s] " , timebuf, "WARN");
+         tansi_printf(TANSI_YELLOW , "[%s] [%s] " , timebuf, "WARN");
          break;
       case 2:
-          tansi_printf(TANSI_MAGENTA , "[%s] [%s] " , timebuf, "ERROR");
+          tansi_printf(TANSI_RED , "[%s] [%s] " , timebuf, "ERROR");
           break;
       case 3:
            tansi_printf(TANSI_CYAN , "[%s] [%s] " , timebuf, "DEBUG");
@@ -272,6 +274,7 @@ void tansi_log(tansi_level level , const char* fmt , ...)
     va_end(args);
 
     printf("\n");
+    fflush(stdout);
 
 }
 
@@ -334,7 +337,7 @@ void tansi_eprintln(const char* msg , tansi_effects effect)
     if (effect < 0 || effect >= TANSI_EFFECT_COUNT) effect = TANSI_EFFECT_RESET;
 
     printf("%s%s%s" , tansi_effect_map[effect] , msg , tansi_effect_map[TANSI_EFFECT_RESET]);
-    printf("/n");
+    printf("\n");
 }
 
 void tansi_eprintf(tansi_effects effect, const char* fmt,...)
@@ -350,7 +353,7 @@ void tansi_eprintf(tansi_effects effect, const char* fmt,...)
 
   printf("%s" , tansi_effect_map[effect]);
   vprintf(fmt, args);
-  printf("%s", tansi_effect_map[TANSI_RESET]);
+  printf("%s", tansi_effect_map[TANSI_EFFECT_RESET]);
 
   va_end(args);
 
@@ -383,7 +386,7 @@ void tansi_styleprintln(const char* msg , tansi_color color, tansi_bg bg , tansi
 
 void tansi_fatal(const char* tag, const char* msg, const char* file , int line)
 {
-      fprintf(stderr,"%s%s[FATAL %s] %s" , tansi_effect_map[TANSI_EFFECT_BOLD] , tansi_map[TANSI_GREEN] , tag , RESET );
+      fprintf(stderr,"%s%s[FATAL %s] %s" , tansi_effect_map[TANSI_EFFECT_BOLD] , tansi_map[TANSI_RED] , tag , RESET );
       fprintf(stderr,"%s \n" , msg );
       fprintf(stderr,"%s Location: %s %s : %d \n", tansi_map[TANSI_BLUE] , RESET , file , line);
 
@@ -409,15 +412,13 @@ void tansi_render_file(const char* filepath)
         fprintf(stderr, "[tansi] Failed to open File: %s\n", filepath);
         return;
     }
-    
-    size_t len = strlen(buffer);
-    if (len > 0 && buffer[len-1] == '\r'){
-      buffer[len-1] = '\0';
-    }
 
-    while(fgets(buffer, sizeof(buffer), file)){
-      printf("%s", buffer);
-    }
+    while(fgets(buffer, sizeof(buffer), file)) {
+    size_t len = strlen(buffer);
+    if (len > 0 && buffer[len-1] == '\r') buffer[len-1] = '\0';
+    printf("%s", buffer);
+}
+
     
     fclose(file);
 }
@@ -583,7 +584,7 @@ void tansi_canvas_present(const tansi_canvas* c)
 
 
 
-
+#ifndef _WIN32
 void tansi_get_terminal_size(int* out_w, int* out_h)
 {
       if (!out_w || !out_h) return;
@@ -598,6 +599,7 @@ void tansi_get_terminal_size(int* out_w, int* out_h)
     }
 
 }
+#endif
 void tansi_draw_line(tansi_canvas* c , int x0 , int y0, int x1, int y1, tansi_color color)
 {
 
@@ -659,9 +661,10 @@ void tansi_draw_circle(tansi_canvas* c , int xc, int yc, int r, tansi_color colo
 
 
 
-
 // TODO: 
-// Add basics line and shapes 
+// Add Rectangles adn also the filled versions of rect and circle
+// after the graphics....work on the logging system of tiny ansi
+// 
 
 
 #endif // TINY_ANSI_IMPLEMENTATION
