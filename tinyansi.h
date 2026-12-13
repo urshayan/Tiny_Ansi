@@ -662,9 +662,8 @@ void tansi_draw_circle(tansi_canvas* c , int xc, int yc, int r, tansi_color colo
 
 
 // TODO: 
-// Add Rectangles adn also the filled versions of rect and circle
-// after the graphics....work on the logging system of tiny ansi
-// 
+// Make a good termal graphics interface ( retained graphics)
+// Progress bars and other useful utilities
 
 
 #endif // TINY_ANSI_IMPLEMENTATION

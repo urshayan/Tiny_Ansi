@@ -22,6 +22,30 @@
 
 > Drop in one `.h` file. Get colors, log levels, effects, backgrounds, canvas rendering, and ASCII art — zero dependencies.
 
+
+
+<img src="assets/1.jpg" alt="Tiny_ANSI Terminal Showcase" width="88%">
+
+</div>
+
+---
+
+## Visual Showcase
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/2.jpg" alt="Terminal Showcase 2" width="100%">
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/3.jpg" alt="Terminal Showcase 3" width="100%">
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/4.jpg" alt="Terminal Showcase 4" width="100%">
+    </td>
+  </tr>
+</table>
+
 </div>
 
 ---
